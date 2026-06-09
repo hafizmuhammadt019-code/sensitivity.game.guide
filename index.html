@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Advanced Gaming Lab</title>
+    <style>
+        :root {
+            --primary-color: #ff3e3e;
+            --bg-dark: #0b0c10;
+            --card-bg: #1f2833;
+            --text-light: #c5c6c7;
+            --accent-color: #66fcf1;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1f2833, #0b0c10);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(255, 62, 62, 0.2);
+        }
+
+        header h1 {
+            color: #fff;
+            margin: 0;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .version-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #45f3ff;
+            background-color: #0b0c10;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--primary-color), #b30000);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,62,62,0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, #00b4db, #0083b0);
+            margin-top: 8px;
+        }
+
+        /* Output Sensi Styles */
+        .sensi-output-box {
+            background: #0b0c10;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .sensi-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 5px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+        }
+
+        .copy-btn {
+            background-color: var(--accent-color);
+            color: #0b0c10;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* HUD Section */
+        .hud-display-container {
+            position: relative;
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #45f3ff;
+        }
+
+        .hud-bg-image {
+            width: 100%;
+            display: block;
+            opacity: 0.8;
+        }
+
+        /* Interactive HUD Marker Points */
+        .hud-marker {
+            position: absolute;
+            background-color: rgba(255, 62, 62, 0.9);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border: 1px solid white;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+            display: none;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        /* AI Chatbot Styles */
+        .chat-box {
+            height: 200px;
+            overflow-y: auto;
+            background: #0b0c10;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .chat-msg {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .chat-msg.bot { background-color: rgba(102, 252, 241, 0.1); border-left: 3px solid var(--accent-color); }
+        .chat-msg.user { background-color: rgba(255, 255, 255, 0.05); text-align: right; }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 5px;
+            background-color: #0b0c10;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        footer span { color: var(--primary-color); font-weight: bold; }
+        
+        /* Hidden canvas for drawing downloadeable HUD */
+        #download-canvas { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Free Fire Advanced Gaming Lab</h1>
+        <div class="version-badge" id="live-version">Detecting Game Version...</div>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            
+            <div class="card">
+                <h2>VIP Sensi & DPI Generator</h2>
+                
+                <div class="form-group">
+                    <label for="device-name">Enter Device Name:</label>
+                    <input type="text" id="device-name" placeholder="e.g., POCO X3, Infinix Hot 30, Vivo Y21">
+                </div>
+
+                <div class="form-group">
+                    <label for="ram-select">Select RAM Size:</label>
+                    <select id="ram-select">
+                        <option value="2">2 GB RAM</option>
+                        <option value="3">3 GB RAM</option>
+                        <option value="4">4 GB RAM</option>
+                        <option value="6">6 GB RAM</option>
+                        <option value="8">8 GB RAM or Above</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Your Finger Style Layout:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="finger-style" value="2" checked> 2 Finger</label>
+                        <label><input type="radio" name="finger-style" value="3"> 3 Finger</label>
+                        <label><input type="radio" name="finger-style" value="4"> 4 Finger</label>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="generateVipSettings()">Generate Professional Combo</button>
+
+                <div class="sensi-output-box" id="sensi-result">
+                    <h3 style="color: var(--accent-color); margin-top:0;">🚀 VIP Generated Settings:</h3>
+                    <div class="sensi-item">
+                        <span>General Sensitivity: <strong id="val-gen">0</strong></span>
+                        <button class="copy-btn" onclick="copyText('val-gen')">Copy</button>
+                    </div>
+                    <div class="sensi-item">
+                        <span>Red Dot: <strong id="val-red">0</strong></span>
+                        <button class="copy-btn" onclick="copyText('val-red')">Copy</button>
+                    </div>
+                    <div class="sensi-item">
+                        <span>Target DPI Boost: <strong id="val-dpi">0</strong></span>
+                        <button class="copy-btn" onclick="copyText('val-dpi')">Copy</button>
+                    </div>
+                    <div class="sensi-item" style="color: #ff9900;">
+                        <span>Recoil Control Level: <strong>-15% Anti-Recoil Stabilized</strong></span>
+                    </div>
+                    
+                    <button class="btn btn-secondary" onclick="downloadSensiText()">📥 Download Sensi (.txt)</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Custom Smart HUD Guide</h2>
+                <p style="font-size:0.85rem; margin-bottom:10px; color: #aaa;">Your custom layout changes live on this screenshot based on your chosen finger option:</p>
+                
+                <div class="hud-display-container" id="hud-container">
+                    <img src="Screenshot_20260609-094854.jpg" alt="Free Fire Custom HUD" class="hud-bg-image" id="hud-img" crossorigin="anonymous">
+                    
+                    <div id="marker-fire" class="hud-marker">🔥 Fire Button</div>
+                    <div id="marker-gloo" class="hud-marker">🛡️ Gloo Wall</div>
+                    <div id="marker-switch" class="hud-marker">⚡ Quick Switch</div>
+                </div>
+                
+                <button class="btn btn-secondary" id="download-hud-btn" style="display:none;" onclick="downloadHudImage()">🖼️ Download HUD Layout Image</button>
+            </div>
+
+        </div> <div class="card" style="margin-top:20px;">
+            <h2>AI Gaming Lab Assistant (Hidden Settings Guide)</h2>
+            <div class="chat-box" id="chat-box">
+                <div class="chat-msg bot">Hello! Enter your device name above, generate settings, or ask me about professional hidden developer settings like Pointer Speed or Animation Scale!</div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask AI about device optimization, lag fix, or hidden tricks...">
+                <button class="btn" style="width:auto; margin:0; padding: 0 25px;" onclick="handleChat()">Ask AI</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Developed by <span>Hafiz Muhammad Taha</span> | Anti-Recoil Systems Gaming Lab &copy; 2026
+    </footer>
+
+    <canvas id="download-canvas"></canvas>
+
+    <script>
+        // Global variables to store values for download text
+        let currentGen = 0, currentRed = 0, currentDpi = "";
+
+        window.onload = function() {
+            document.getElementById('live-version').innerText = "✅ SYSTEM STATUS: OB54 UPDATE DETECTED (AUTO-OPTIMIZED)";
+        };
+
+        function generateVipSettings() {
+            const device = document.getElementById('device-name').value.trim();
+            const ram = parseInt(document.getElementById('ram-select').value);
+            const fingerStyle = document.querySelector('input[name="finger-style"]:checked').value;
+
+            if(!device) {
+                alert("Please enter a device name first to break records!");
+                return;
+            }
+
+            if(ram <= 3) {
+                currentGen = Math.floor(Math.random() * (200 - 190 + 1)) + 190; 
+                currentRed = Math.floor(Math.random() * (195 - 185 + 1)) + 185;
+                currentDpi = "Standard Stock DPI +90";
+            } else if(ram == 4 || ram == 6) {
+                currentGen = Math.floor(Math.random() * (190 - 180 + 1)) + 180;
+                currentRed = Math.floor(Math.random() * (180 - 175 + 1)) + 175;
+                currentDpi = "480 DPI";
+            } else {
+                currentGen = Math.floor(Math.random() * (175 - 165 + 1)) + 165;
+                currentRed = Math.floor(Math.random() * (170 - 160 + 1)) + 160;
+                currentDpi = "510 DPI";
+            }
+
+            document.getElementById('val-gen').innerText = currentGen;
+            document.getElementById('val-red').innerText = currentRed;
+            document.getElementById('val-dpi').innerText = currentDpi;
+            document.getElementById('sensi-result').style.display = 'block';
+            document.getElementById('download-hud-btn').style.display = 'block';
+
+            updateHudMarkers(fingerStyle);
+
+            const chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML += `<div class="chat-msg bot"><strong>System Alert:</strong> Perfect configuration loaded for <strong>${device} (${ram}GB)</strong>. Your customized files are ready to download below!</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function updateHudMarkers(style) {
+            const mFire = document.getElementById('marker-fire');
+            const mGloo = document.getElementById('marker-gloo');
+            const mSwitch = document.getElementById('marker-switch');
+
+            mFire.style.display = 'block';
+            mGloo.style.display = 'block';
+            mSwitch.style.display = 'block';
+
+            if(style === "2") {
+                mFire.style.top = "70%"; mFire.style.left = "80%";
+                mGloo.style.top = "65%"; mGloo.style.left = "20%";
+                mSwitch.style.display = "none";
+            } else if(style === "3") {
+                mFire.style.top = "75%"; mFire.style.left = "78%";
+                mGloo.style.top = "25%"; mGloo.style.left = "25%";
+                mSwitch.style.top = "45%"; mSwitch.style.left = "15%";
+            } else if(style === "4") {
+                mFire.style.top = "72%"; mFire.style.left = "82%";
+                mGloo.style.top = "20%"; mGloo.style.left = "30%";
+                mSwitch.style.top = "15%"; mSwitch.style.left = "70%";
+            }
+        }
+
+        // NEW FEATURE: Download Sensi as .txt file
+        function downloadSensiText() {
+            const device = document.getElementById('device-name').value;
+            const textContent = `=====================================\n FREE FIRE VIP CUSTOM SETTINGS \n=====================================\nDevice: ${device}\nGeneral Sensitivity: ${currentGen}\nRed Dot: ${currentRed}\nRecommended DPI: ${currentDpi}\nRecoil Reduction: -15% Anti-Recoil\nOptimization Update: OB54\n\nDeveloped by Hafiz Muhammad Taha\n=====================================`;
+            
+            const blob = new Blob([textContent], { type: "text/plain;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `${device.replace(/\s+/g, '_')}_VIP_Sensi.txt`;
+            link.click();
+        }
+
+        // NEW FEATURE: Render Custom Markers directly onto image & download
+        function downloadHudImage() {
+            const img = document.getElementById('hud-img');
+            const canvas = document.getElementById('download-canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Set canvas size matching the original image dimensions
+            canvas.width = img.naturalWidth || 1280;
+            canvas.height = img.naturalHeight || 720;
+
+            // Draw background image
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            // Fetch current active layout configuration
+            const style = document.querySelector('input[name="finger-style"]:checked').value;
+            
+            // Text configuration for drawing markers onto the canvas
+            ctx.font = "bold 20px Arial";
+            ctx.fillStyle = "red";
+            ctx.strokeStyle = "white";
+            ctx.lineWidth = 4;
+
+            function drawTag(text, percentX, percentY) {
+                let x = (percentX / 100) * canvas.width;
+                let y = (percentY / 100) * canvas.height;
+                
+                // Draw a small indicator dot
+                ctx.beginPath();
+                ctx.arc(x, y, 10, 0, 2 * Math.PI);
+                ctx.fillStyle = "#ff3e3e";
+                ctx.fill();
+                ctx.stroke();
+                
+                // Draw text label next to it
+                ctx.fillStyle = "white";
+                ctx.shadowColor = "black";
+                ctx.shadowBlur = 6;
+                ctx.fillText(text, x + 15, y + 7);
+                ctx.shadowBlur = 0; // reset
+            }
+
+            if(style === "2") {
+                drawTag("🔥 Fire Button Layout", 80, 70);
+                drawTag("🛡️ Gloo Wall Layout", 20, 65);
+            } else if(style === "3") {
+                drawTag("🔥 Fire Button Layout", 78, 75);
+                drawTag("🛡️ Gloo Wall Layout", 25, 25);
+                drawTag("⚡ Quick Switch Layout", 15, 45);
+            } else if(style === "4") {
+                drawTag("🔥 Fire Button Layout", 82, 72);
+                drawTag("🛡️ Gloo Wall Layout", 30, 20);
+                drawTag("⚡ Quick Switch Layout", 70, 15);
+            }
+
+            // Trigger actual download process
+            const link = document.createElement('a');
+            link.download = 'Custom_VIP_HUD_TahaLab.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function copyText(elementId) {
+            const textToCopy = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("Copied to clipboard: " + textToCopy);
+            });
+        }
+
+        function handleChat() {
+            const inputField = document.getElementById('chat-input');
+            const query = inputField.value.trim().toLowerCase();
+            if(!query) return;
+
+            const chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML += `<div class="chat-msg user">${inputField.value}</div>`;
+            
+            let response = "I am processing your device's motherboard configuration. For standard high response, ensure 'Pointer Speed' is maxed out in your system language settings.";
+
+            if(query.includes('hidden') || query.includes('developer') || query.includes('setting')) {
+                response = "💥 <strong>VIP Developer Hidden Settings:</strong> Go to Android Settings -> Developer Options:<br>1. Set <strong>Window Animation Scale</strong> to 0.5x.<br>2. Set <strong>Transition Animation Scale</strong> to 0.5x.<br>3. Turn on <strong>Force 4x MSAA</strong> (Only if device has 6GB+ RAM) to secure smooth micro-glides.";
+            } else if(query.includes('lag') || query.includes('hang')) {
+                response = "🛠️ <strong>Lag Fix Action:</strong> Clear system cache partition, set your Background Process Limit inside Developer Settings to 'At most 2 processes' so your processor focuses 95% power solely on Free Fire.";
+            } else if(query.includes('recoil')) {
+                response = "🎯 <strong>Recoil Mitigation Advice:</strong> Keep your Fire Button Size precisely between 45% and 52%. Pull down slightly after the 4th sequential automatic bullet track to reset drag accuracy.";
+            }
+
+            setTimeout(() => {
+                chatBox.innerHTML += `<div class="chat-msg bot">${response}</div>`;
+                chatBox.sc
